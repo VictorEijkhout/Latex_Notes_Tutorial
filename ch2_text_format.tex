@@ -415,13 +415,17 @@ Copy your favorite quote or paragraph to the document, and use the commands/tech
 \end{Exercise}
 \end{exercisebox}
 
-\section{Verbatim Mode}
+\section{Verbatim Mode and Code Listings}
 
 \paragraph{verb}
 To type short inline code pieces, we can use the \textit{verbatim} mode through the \texttt{\textbackslash verb|<content>|} command. This preserves the input exactly as it is typed, without invoking any would-be \LaTeX{} command or special character. For example, entering \texttt{\textbackslash verb|func|} will output \verb|func| here. However, a major pitfall is that \texttt{\textbackslash verb} can fail when it is used inside the argument of a command.\footnote{Interested readers can search fragile commands.} Since we may use the \texttt{\textbackslash include} command to import each chapter separately as suggested by Section \ref{subsection:TeXorg}, this will be problematic. An alternative is to use \texttt{\textbackslash texttt\{<content>\}}, with \texttt{\textbackslash textbackslash} as the replacement for \texttt{\textbackslash}, and writing \texttt{\textbackslash \_} for \texttt{\_}, \texttt{\textbackslash \{} and \texttt{\textbackslash \}} for \texttt{\{} and \texttt{\}}. 
 
 \paragraph{lstlisting}
-When we need to display larger blocks of code, we can use the \verb|listings| package and its \verb|lstlisting| environment. Actually, it has already been used (shown as yellow areas) in this book many times. A self-explanatory example\footnote{It is a bit involved to make this one work, the option \texttt{escapeinside} (as well as its variants) is intentionally left out below, but you should look it up.} is
+When we need to display larger blocks of code, 
+we can use the \textit{verbatim} environment, but often it is better to use
+the \verb|listings| package and its \verb|lstlisting| environment. 
+This is designed for program code listings, and, actually, 
+it has already been used (shown as yellow areas) in this book many times. A self-explanatory example\footnote{It is a bit involved to make this one work, the option \texttt{escapeinside} (as well as its variants) is intentionally left out below, but you should look it up.} is
 \begin{lstlisting}
 \begin{lstlisting} % can pass the overriding option [style=<style_name>]
 \textit{I guess this counts as a recursion...}
